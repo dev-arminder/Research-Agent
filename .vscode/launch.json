@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Research Agent: in-memory",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.client",
+      "cwd": "${workspaceFolder}/mcp_client",
+      "python": "${workspaceFolder}/mcp_client/.venv/bin/python",
+      "args": ["--transport", "in-memory"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/mcp_client/.env"
+    },
+    {
+      "name": "Research Agent: stdio client",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.client",
+      "cwd": "${workspaceFolder}/mcp_client",
+      "python": "${workspaceFolder}/mcp_client/.venv/bin/python",
+      "args": ["--transport", "stdio"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/mcp_client/.env"
+    },
+    {
+      "name": "MCP Server: HTTP",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.server",
+      "cwd": "${workspaceFolder}/mcp_server",
+      "python": "${workspaceFolder}/mcp_server/.venv/bin/python",
+      "args": ["--transport", "streamable-http", "--port", "8001"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/mcp_server/.env"
+    }
+  ]
+}

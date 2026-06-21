@@ -24,12 +24,26 @@ from pathlib import Path
 
 from fastmcp import Client
 
-from .settings import settings
-from .utils.handle_message_utils import handle_user_message
-from .utils.logging_utils import configure_logging
-from .utils.mcp_startup_utils import get_capabilities_from_mcp_client, print_startup_info
-from .utils.opik_handler import configure_opik
-from .utils.parse_message_utils import parse_user_input
+# VS Code's "Debug Python File" launches this file directly, so Python does not
+# know that it belongs to the `src` package. Add the client root in that case;
+# normal `python -m src.client` execution is unchanged.
+if __package__ in (None, ""):
+    client_root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(client_root))
+
+    from src.settings import settings
+    from src.utils.handle_message_utils import handle_user_message
+    from src.utils.logging_utils import configure_logging
+    from src.utils.mcp_startup_utils import get_capabilities_from_mcp_client, print_startup_info
+    from src.utils.opik_handler import configure_opik
+    from src.utils.parse_message_utils import parse_user_input
+else:
+    from .settings import settings
+    from .utils.handle_message_utils import handle_user_message
+    from .utils.logging_utils import configure_logging
+    from .utils.mcp_startup_utils import get_capabilities_from_mcp_client, print_startup_info
+    from .utils.opik_handler import configure_opik
+    from .utils.parse_message_utils import parse_user_input
 
 # Configure logging
 configure_logging()

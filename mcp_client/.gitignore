@@ -130,6 +130,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
@@ -166,13 +168,20 @@ cython_debug/
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
+.idea/
 
 # VSCode / Cursor
 .vscode/
 
 # Ruff stuff:
 .ruff_cache/
+
+# Pyright / basedpyright
+.pyright/
+
+# Local test and type-check reports
+junit.xml
+coverage.json
 
 # PyPI configuration file
 .pypirc
